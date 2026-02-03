@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+</head>
+<style>
+    .calculadora{
+        width: 300px;
+        background-color: #271355;
+        padding: 15px;
+        border-radius: 10px;        
+    }
+
+    .pantalla{
+        background-color: #d1ffe6;
+        color: #000;
+        text-align: right;
+        padding: 20px;
+        margin-top:15px;
+        margin-bottom: 25px;
+        font-size: 2.0rem;
+
+    }
+
+    .botones{
+        display: grid;
+        grid-template-columns: repeat(5,1fr);
+        gap: 10px;
+    }
+
+    button {
+        padding: 15px 5px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        cursor: pointer;
+        background-color: #8b8f8f;
+    }
+
+    .C{
+        background-color: #a72117;
+    }
+
+    .botonGrande{
+        grid-row: span 2;
+    }
+
+    .ceroGrande{
+        grid-column: span 2;
+    }
+
+</style>
+<body>
+    <div class="calculadora">
+        <div class="pantalla">0</div>
+        <div class="botones">
+            <button onclick="agregar('7')">7</button>
+            <button onclick="agregar('8')">8</button>
+            <button onclick="agregar('9')">9</button>
+            <button onclick="agregar('/')">/</button>
+            <button class="C" onclick="limpiar()">C</button>
+
+            <button onclick="agregar('4')">4</button>
+            <button onclick="agregar('5')">5</button>
+            <button onclick="agregar('6')">6</button>
+            <button onclick="agregar('-')">-</button>
+            <button onclick="agregar('*')">*</button>
+
+            <button onclick="agregar('1')">1</button>
+            <button onclick="agregar('2')">2</button>
+            <button onclick="agregar('3')">3</button>
+            <button class="botonGrande" onclick="agregar('+')">+</button>
+            <button class="botonGrande" onclick="calcular()">=</button>
+
+            <button class="ceroGrande" onclick="agregar('0')">0</button>
+            <button onclick="agregar('.')">.</button>
+        </div>
+    </div>
+
+    <script>
+    
+    const pantalla = document.querySelector('.pantalla');
+
+    //Función para agregar un valor
+    function agregar(valor) {
+        if (pantalla.innerText == '0' && valor != '.') {
+            pantalla.innerText = valor;
+        } else {
+            pantalla.innerText += valor;
+        }
+    }
+
+    // Función para borrar todo (botón C)
+    function limpiar() {
+        pantalla.innerText = '0';
+    }
+
+    // Función para realizar los cálculos (botón =)
+    function calcular() {
+        try {
+            let resultado = eval(pantalla.innerText);
+            
+            if (!Number.isInteger(resultado)) {
+                resultado = resultado.toFixed(2);
+            }
+            
+            pantalla.innerText = resultado;
+        } catch (error) {
+            pantalla.innerText = 'Error';
+            setTimeout(limpiar, 1500);
+        }
+    }
+</script>
+</body>
+</html>
